@@ -17,7 +17,6 @@ const exclude = [
 	'/init',
 	'/public/genToken',
 	'/telegram',
-	'/test',
 	'/oauth'
 ];
 
@@ -92,7 +91,7 @@ app.use('*', async (c, next) => {
 	const path = c.req.path;
 
 	const index = exclude.findIndex(item => {
-		return path.startsWith(item);
+		return path === item || path.startsWith(item + '/');
 	});
 
 	if (index > -1) {
